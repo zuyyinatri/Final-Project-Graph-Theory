@@ -1,9 +1,3 @@
-"""
-Graph Coloring Demo: Exam Scheduling
-Berdasarkan materi final project (Appendix A material.md)
-"""
-
-# ---------- Data: exams and their conflicts (shared students) ----------
 exams = {
     "Calculus":    ["Physics", "Algebra", "Statistics"],
     "Physics":     ["Calculus", "Algebra", "Chemistry"],
@@ -15,7 +9,7 @@ exams = {
 graph = {v: set(ns) for v, ns in exams.items()}
 
 
-# ---------- 1. Simple greedy ----------
+# greedy
 def greedy(graph, order=None):
     colors = {}
     for v in (order or list(graph)):
@@ -27,7 +21,7 @@ def greedy(graph, order=None):
     return colors
 
 
-# ---------- 2. Welsh-Powell ----------
+# welsh powell
 def welsh_powell(graph):
     order = sorted(graph, key=lambda v: len(graph[v]), reverse=True)
     colors, c = {}, 0
@@ -39,7 +33,7 @@ def welsh_powell(graph):
     return colors
 
 
-# ---------- 3. DSATUR ----------
+# dsatur
 def dsatur(graph):
     colors = {}
     while len(colors) < len(graph):
@@ -55,7 +49,7 @@ def dsatur(graph):
     return colors
 
 
-# ---------- 4. Backtracking (exact, for a given k) ----------
+# backtracking
 def backtracking(graph, k):
     vertices = list(graph)
     colors = {}
@@ -81,13 +75,9 @@ def chromatic_number(graph):
         k += 1
     return k
 
-
-# ---------- Validation ----------
 def is_valid(graph, colors):
     return all(colors[u] != colors[v] for u in graph for v in graph[u])
 
-
-# ---------- Run ----------
 if __name__ == "__main__":
     print("=" * 60)
     print("  GRAPH COLORING BENCHMARK: EXAM SCHEDULING")
@@ -107,7 +97,6 @@ if __name__ == "__main__":
         print(f"  Slot {slot}: {', '.join(slot_exams)}")
     print("-" * 45)
 
-    # Optional visualization
     try:
         import networkx as nx
         import matplotlib.pyplot as plt
